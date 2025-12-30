@@ -1,0 +1,158 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Wargaku API",
+    "description": "Api for Wargaku aplications",
+    "version": "0.0.1",
+    "termsOfService": "https://wargaku.com/terms",
+    "contact": {
+      "name": "Wargaku",
+      "url": "https://wargaku.com",
+      "email": "aji@wargaku.com"
+    },
+    "license": {
+      "name": "apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "externalDocs": {
+    "description": "Find out more about Wargaku API",
+    "url": "https://wargaku.com/docs/api"
+  },
+  "servers": [
+    {
+      "url": "https://{environment}.services.wargaku.com/v1",
+      "description": "Wargaku API Server Environment",
+      "variables": {
+        "environment": {
+          "default": "prod",
+          "enum": ["dev", "prod"]
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/warga": {
+      "get": {
+        "summary": "Get all warga",
+        "description": "Get all warga must parameter is lingkungan",
+        "parameters": [
+          {
+            "name": "lingkungan_id",
+            "in": "query",
+            "description": "Lingkungan ID to filter warga",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {}
+      },
+      "post": {
+        "summary": "Created warga",
+        "description": "Create new warga with form-data body",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nama": {
+                    "type": "string"
+                  },
+                  "alamat": {
+                    "type": "string"
+                  },
+                  "lingkungan_id": {
+                    "type": "number",
+                    "description": "Lingkungan ID where warga belongs to"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {}
+      }
+    },
+    "/warga/{wargaId}": {
+      "get": {
+        "summary": "Get warga by ID",
+        "description": "Get warga detail by warga ID",
+        "parameters": [
+          {
+            "name": "wargaId",
+            "in": "path",
+            "description": "ID of warga to retrieve",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {}
+      },
+      "put": {
+        "summary": "Update warga by ID",
+        "description": "Update warga data by warga ID with form-data body",
+        "parameters": [],
+        "responses": {}
+      },
+      "delete": {
+        "summary": "Delete warga by ID",
+        "description": "Soft delete warga by warga ID",
+        "parameters": [
+          {
+            "name": "wargaId",
+            "in": "path",
+            "description": "ID of warga to delete",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/warga/{wargaId}/restore": {
+      "patch": {
+        "summary": "Restore deleted warga by ID",
+        "description": "Restore soft deleted warga by warga ID",
+        "parameters": [
+          {
+            "name": "wargaId",
+            "in": "path",
+            "description": "ID of warga to restore",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/warga/{wargaId}/force": {
+      "delete": {
+        "summary": "Force delete warga by ID",
+        "description": "Permanently delete warga by warga ID",
+        "parameters": [
+          {
+            "name": "wargaId",
+            "in": "path",
+            "description": "ID of warga to permanently delete",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {}
+      }
+    }
+  }
+}
